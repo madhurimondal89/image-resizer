@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 40" fill="none">
+  <rect x="2" y="4" width="32" height="32" rx="9" fill="#188662"/>
+  <rect x="8.5" y="10.5" width="19" height="19" rx="3" stroke="#ffffff" stroke-width="2.1"/>
+  <path d="M13 15h4.5M13 15v4.5M23 25h-4.5M23 25v-4.5" stroke="#b9f2dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="26" font-family="'Schibsted Grotesk', system-ui, sans-serif" font-weight="700" font-size="18.5" letter-spacing="-0.03em" fill="#172420">Image<tspan fill="#188662">Resizer</tspan></text>
+</svg>

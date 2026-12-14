@@ -1,0 +1,22 @@
+{
+  "name": "image-resizer-pro",
+  "version": "1.0.0",
+  "description": "A fast, free, and 100% client-side image resizer tool powered by Node.js, Express, and HTML5 Canvas.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "image-resizer",
+    "resize-image",
+    "image-processing",
+    "express",
+    "nodejs",
+    "client-side"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Image Resizer Pro",
+  "short_name": "ImageResizer",
+  "description": "Fast, free, 100% client-side batch image resizer in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#188662",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

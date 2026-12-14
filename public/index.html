@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Resizer Pro - Resize JPG, PNG &amp; WEBP Images Online</title>
+    <meta name="description" content="A fast, free, and 100% client-side online image resizer. Resize up to 20 images at once by pixels, percentage, or social presets with zero server uploads.">
+    <meta name="keywords" content="image resizer, resize image, resize photo online, jpg resizer, png resizer, social media image dimensions, batch image resizer">
+    <link rel="canonical" href="https://image-resizer.imagecompress.in/">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#188662">
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Image Resizer Pro">
+    <meta property="og:title" content="Image Resizer Pro - Resize JPG, PNG &amp; WEBP Images Online">
+    <meta property="og:description" content="Resize up to 20 images at once by exact dimensions, percentage, or presets directly in your browser with zero server uploads.">
+    <meta property="og:url" content="https://image-resizer.imagecompress.in/">
+    <meta property="og:image" content="https://image-resizer.imagecompress.in/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Image Resizer Pro - Resize JPG, PNG &amp; WEBP Images Online">
+    <meta name="twitter:description" content="Resize up to 20 images at once by exact dimensions, percentage, or presets directly in your browser with zero server uploads.">
+    <meta name="twitter:image" content="https://image-resizer.imagecompress.in/og-image.png">
+
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Image Resizer Pro",
+      "url": "https://image-resizer.imagecompress.in/",
+      "image": "https://image-resizer.imagecompress.in/icon.svg",
+      "description": "A fast, free, and 100% client-side online image resizer. Resize JPG, PNG, and WEBP images by dimensions, percentage, or social media presets inside your browser.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "100% client-side browser resizing",
+        "Batch resize up to 20 images",
+        "Resize by pixels, cm, inches, percentage, or presets",
+        "Aspect ratio lock and smart fit modes",
+        "Format conversion (JPG, PNG, WEBP) with quality control",
+        "Zero server upload required"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "ImageCompress.in",
+        "url": "https://www.imagecompress.in/"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Image Resizer Pro free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Image Resizer Pro is completely free with no watermarks, no sign-up, and no daily limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my images uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All resizing, cropping, rotating, and format conversion run 100% locally inside your web browser using HTML5 Canvas. Your photos never leave your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I resize multiple images at once without distorting them?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Keep Aspect Ratio Lock enabled to scale proportionally, or use Contain/Cover fit modes when targeting fixed social media dimensions."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+            <a href="/" class="logo">
+                <img src="logo.svg" alt="ImageResizer Logo">
+            </a>
+            <nav class="main-nav" aria-label="Main Navigation">
+                <a href="/guide">Guide</a>
+                <a href="https://www.imagecompress.in/" target="_blank" rel="noopener noreferrer">Home</a>
+                <a href="https://image-compressor.imagecompress.in/" target="_blank" rel="noopener noreferrer">Compressor</a>
+                <a href="https://image-to-pdf.imagecompress.in/" target="_blank" rel="noopener noreferrer">Image to PDF</a>
+                <a href="https://convert-to-jpg.imagecompress.in/" target="_blank" rel="noopener noreferrer">Convert to JPG</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <aside class="ad-sidebar left-sidebar" aria-label="Advertisement"></aside>
+
+        <main class="main-column">
+            <div class="container">
+                <div class="intro-text">
+                    <h1>Image Resizer Pro</h1>
+                    <p>Resize up to 20 images by pixels, percentage, or social presets — 100% in your browser.</p>
+                </div>
+
+                <div class="content-wrapper">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-label="Upload images to resize">
+                        <input type="file" id="file-input" accept="image/*" multiple hidden>
+                        <img src="upload.svg" alt="Upload Icon" class="upload-icon">
+                        <p><strong>Drag &amp; drop</strong> images here, <strong>click to browse</strong>, or press <strong>Ctrl+V</strong> to paste (Max 20).</p>
+                        <small class="supported-formats">Supports JPEG, PNG, WebP, GIF, BMP, SVG, AVIF (100% in-browser, up to 25MB per file)</small>
+                    </div>
+
+                    <!-- File List Section -->
+                    <div class="file-list-section" id="file-list-section" style="display: none;">
+                        <div class="queue-header">
+                            <span class="queue-summary" id="queue-summary">0 images ready</span>
+                            <div class="queue-actions">
+                                <button type="button" class="btn-ghost-sm" id="add-more-btn">+ Add Images</button>
+                                <button type="button" class="btn-ghost-sm" id="clear-all-btn">Clear All</button>
+                            </div>
+                        </div>
+                        <div id="file-list"></div>
+                    </div>
+
+                    <!-- Resize Controls -->
+                    <div class="resize-controls" id="resize-controls" style="display: none;">
+                        <!-- Mode Tabs -->
+                        <div class="mode-tabs" role="tablist" aria-label="Resize mode">
+                            <button type="button" class="mode-tab active" data-mode="dimensions" role="tab" aria-selected="true">By Dimensions</button>
+                            <button type="button" class="mode-tab" data-mode="percentage" role="tab" aria-selected="false">By Percentage</button>
+                            <button type="button" class="mode-tab" data-mode="presets" role="tab" aria-selected="false">Presets</button>
+                        </div>
+
+                        <!-- Panel 1: Dimensions -->
+                        <div class="mode-panel" id="panel-dimensions">
+                            <div class="dimensions-row">
+                                <div class="field-group">
+                                    <label for="width-input">Width</label>
+                                    <input type="number" id="width-input" class="field-input" min="1" max="16000" placeholder="Auto">
+                                </div>
+                                <button type="button" class="aspect-lock-btn locked" id="aspect-lock-btn" title="Lock aspect ratio" aria-pressed="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                </button>
+                                <div class="field-group">
+                                    <label for="height-input">Height</label>
+                                    <input type="number" id="height-input" class="field-input" min="1" max="16000" placeholder="Auto">
+                                </div>
+                                <div class="field-group unit-group">
+                                    <label for="unit-select">Unit</label>
+                                    <select id="unit-select" class="field-select">
+                                        <option value="px" selected>px</option>
+                                        <option value="cm">cm (300 DPI)</option>
+                                        <option value="in">in (300 DPI)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="options-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="no-enlarge-checkbox" checked>
+                                    <span>Do not enlarge if smaller</span>
+                                </label>
+                                <div class="inline-select-group">
+                                    <label for="fit-mode-select">Fit:</label>
+                                    <select id="fit-mode-select" class="field-select">
+                                        <option value="contain" selected>Contain (Keep Ratio)</option>
+                                        <option value="cover">Cover (Crop to Fill)</option>
+                                        <option value="stretch">Stretch (Exact)</option>
+                                        <option value="pad">Pad (Letterbox)</option>
+                                    </select>
+                                </div>
+                                <div class="inline-select-group" id="crop-pos-group">
+                                    <label for="crop-pos-select">Crop:</label>
+                                    <select id="crop-pos-select" class="field-select">
+                                        <option value="center" selected>Center</option>
+                                        <option value="top">Top</option>
+                                        <option value="bottom">Bottom</option>
+                                        <option value="left">Left</option>
+                                        <option value="right">Right</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Percentage -->
+                        <div class="mode-panel" id="panel-percentage" hidden>
+                            <div class="percentage-header">
+                                <label for="percentage-slider">Scale Percentage</label>
+                                <span class="pill-value" id="percentage-value">50%</span>
+                            </div>
+                            <input type="range" id="percentage-slider" min="10" max="200" value="50" step="5">
+                            <div class="chip-group" id="percentage-chips">
+                                <button type="button" class="chip-btn" data-pct="25">25%</button>
+                                <button type="button" class="chip-btn active" data-pct="50">50%</button>
+                                <button type="button" class="chip-btn" data-pct="75">75%</button>
+                                <button type="button" class="chip-btn" data-pct="100">100%</button>
+                                <button type="button" class="chip-btn" data-pct="150">150%</button>
+                                <button type="button" class="chip-btn" data-pct="200">200%</button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: Presets -->
+                        <div class="mode-panel" id="panel-presets" hidden>
+                            <div class="options-row" style="margin-top: 0; margin-bottom: 10px;">
+                                <div class="inline-select-group">
+                                    <label for="preset-fit-select">Preset Fit:</label>
+                                    <select id="preset-fit-select" class="field-select">
+                                        <option value="pad" selected>Full Photo (Pad)</option>
+                                        <option value="contain">Full Photo (Keep Ratio)</option>
+                                        <option value="cover">Crop to Fill (Cover)</option>
+                                    </select>
+                                </div>
+                                <div class="inline-select-group">
+                                    <label for="pad-bg-select">Pad Bg:</label>
+                                    <select id="pad-bg-select" class="field-select">
+                                        <option value="color" selected>Solid Color</option>
+                                        <option value="blur">Blurred Photo</option>
+                                        <option value="transparent">Transparent</option>
+                                    </select>
+                                </div>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="dpi-300-checkbox" checked>
+                                    <span>Embed 300 DPI</span>
+                                </label>
+                            </div>
+                            <div class="preset-categories">
+                                <div>
+                                    <div class="preset-category-title">Social Media</div>
+                                    <div class="preset-grid">
+                                        <button type="button" class="preset-chip" data-w="1080" data-h="1080" data-fit="cover">
+                                            <span class="preset-chip-name">Instagram Post</span>
+                                            <span class="preset-chip-dims">1080 × 1080</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="1080" data-h="1920" data-fit="cover">
+                                            <span class="preset-chip-name">IG Story / Reel</span>
+                                            <span class="preset-chip-dims">1080 × 1920</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="1280" data-h="720" data-fit="cover">
+                                            <span class="preset-chip-name">YouTube Thumbnail</span>
+                                            <span class="preset-chip-dims">1280 × 720</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="820" data-h="312" data-fit="cover">
+                                            <span class="preset-chip-name">Facebook Cover</span>
+                                            <span class="preset-chip-dims">820 × 312</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="1584" data-h="396" data-fit="cover">
+                                            <span class="preset-chip-name">LinkedIn Banner</span>
+                                            <span class="preset-chip-dims">1584 × 396</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="1500" data-h="500" data-fit="cover">
+                                            <span class="preset-chip-name">X / Twitter Header</span>
+                                            <span class="preset-chip-dims">1500 × 500</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="preset-category-title">Web &amp; Video</div>
+                                    <div class="preset-grid">
+                                        <button type="button" class="preset-chip" data-w="1920" data-h="1080" data-fit="contain">
+                                            <span class="preset-chip-name">Full HD 1080p</span>
+                                            <span class="preset-chip-dims">1920 × 1080</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="1200" data-h="630" data-fit="cover">
+                                            <span class="preset-chip-name">OG / Blog Hero</span>
+                                            <span class="preset-chip-dims">1200 × 630</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="512" data-h="512" data-fit="cover">
+                                            <span class="preset-chip-name">App Icon / Avatar</span>
+                                            <span class="preset-chip-dims">512 × 512</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="preset-category-title">Documents, ID &amp; Print (300 DPI)</div>
+                                    <div class="preset-grid">
+                                        <button type="button" class="preset-chip" data-w="413" data-h="531" data-fit="cover">
+                                            <span class="preset-chip-name">Passport (35×45 mm)</span>
+                                            <span class="preset-chip-dims">413 × 531</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="600" data-h="600" data-fit="cover">
+                                            <span class="preset-chip-name">Passport (2×2 in)</span>
+                                            <span class="preset-chip-dims">600 × 600</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="236" data-h="295" data-fit="cover">
+                                            <span class="preset-chip-name">Stamp Size (20×25 mm)</span>
+                                            <span class="preset-chip-dims">236 × 295</span>
+                                        </button>
+                                        <button type="button" class="preset-chip" data-w="1200" data-h="1800" data-fit="cover">
+                                            <span class="preset-chip-name">Postcard (4×6 in)</span>
+                                            <span class="preset-chip-dims">1200 × 1800</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Format, Quality, Target KB & Quick Transforms -->
+                        <div class="output-bar">
+                            <div class="field-group">
+                                <label for="format-select">Output Format</label>
+                                <select id="format-select" class="field-select">
+                                    <option value="original" selected>Keep Original</option>
+                                    <option value="image/jpeg">JPEG (.jpg)</option>
+                                    <option value="image/png">PNG (.png)</option>
+                                    <option value="image/webp">WebP (.webp)</option>
+                                </select>
+                            </div>
+
+                            <div class="quality-inline">
+                                <div class="quality-inline-label">
+                                    <label for="quality-slider">Quality</label>
+                                    <span class="pill-value" id="quality-value">90%</span>
+                                </div>
+                                <input type="range" id="quality-slider" min="10" max="100" value="90" step="5">
+                            </div>
+
+                            <div class="field-group target-kb-group">
+                                <label for="target-kb-input">Max Size (KB)</label>
+                                <input type="number" id="target-kb-input" class="field-input" min="5" max="25000" placeholder="Optional">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="filename-mode-select">File Naming</label>
+                                <select id="filename-mode-select" class="field-select">
+                                    <option value="dims" selected>Add Dimensions (-WxH)</option>
+                                    <option value="original">Keep Original Name</option>
+                                    <option value="suffix">Custom Suffix</option>
+                                </select>
+                            </div>
+
+                            <div class="field-group" id="custom-suffix-group" hidden>
+                                <label for="custom-suffix-input">Suffix</label>
+                                <input type="text" id="custom-suffix-input" class="field-input" maxlength="32" placeholder="_resized" value="_resized">
+                            </div>
+
+                            <div class="field-group">
+                                <label>Transform</label>
+                                <div class="transform-buttons">
+                                    <button type="button" class="icon-btn" id="rotate-btn" title="Rotate 90° clockwise" aria-label="Rotate 90 degrees">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="flip-h-btn" title="Flip horizontal" aria-label="Flip horizontal">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M8 7l-5 5 5 5V7z"></path><path d="M16 7l5 5-5 5V7z"></path></svg>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="flip-v-btn" title="Flip vertical" aria-label="Flip vertical">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="M7 8l5-5 5 5H7z"></path><path d="M7 16l5 5 5-5H7z"></path></svg>
+                                    </button>
+                                    <div class="bg-color-group" title="Background fill for JPEG / Pad mode">
+                                        <input type="color" id="bg-color-input" class="bg-color-input" value="#ffffff" aria-label="Background fill color">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons" id="action-buttons" style="display: none;">
+                        <button type="button" id="download-all-btn">Download All (ZIP)</button>
+                        <button type="button" id="reset-btn">Resize More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO Accordion Section -->
+            <div class="seo-content-section">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>How to Resize Images Online</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Resizing your photos with Image Resizer Pro takes seconds and runs completely inside your browser:</p>
+                            <ol>
+                                <li><strong>Select Images:</strong> Drag and drop up to 20 images (JPG, PNG, WebP, GIF, SVG, AVIF) into the upload tray or click to browse.</li>
+                                <li><strong>Choose Resize Mode:</strong> Pick <em>By Dimensions</em> (exact pixels, cm, or inches), <em>By Percentage</em> (10%–200%), or a ready-made <em>Social &amp; Web Preset</em>.</li>
+                                <li><strong>Customize Output:</strong> Lock or unlock the aspect ratio, choose a fit mode (Contain, Cover, Stretch, or Pad), rotate/flip, or convert to WebP/JPEG/PNG.</li>
+                                <li><strong>Preview &amp; Download:</strong> Inspect the live dimension &amp; file-size readout, compare before/after, and download individually or all at once as a ZIP.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Why Choose Image Resizer Pro</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <ul>
+                                <li><strong>100% Client-Side Privacy:</strong> All image processing happens locally via HTML5 Canvas. Your files never touch a remote server.</li>
+                                <li><strong>Batch Resize Up to 20 Images:</strong> Apply uniform dimensions, percentage scaling, or presets across an entire batch in one click.</li>
+                                <li><strong>Smart Fit Modes:</strong> Prevent stretching with Contain, crop cleanly to exact social frames with Cover, or add letterbox padding.</li>
+                                <li><strong>Multi-Step High-Quality Scaling:</strong> Uses smooth bicubic-grade canvas downsampling for crisp edges and sharp text.</li>
+                                <li><strong>Zero Cost &amp; Zero Watermarks:</strong> Free forever with instant ZIP packaging.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Frequently Asked Questions (FAQ)</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <h2>Does resizing reduce image quality?</h2>
+                            <p>Downscaling an image to smaller pixel dimensions keeps it crisp and dramatically reduces file size. You can also fine-tune the Quality slider (10%–100%) for JPEG and WebP exports.</p>
+                            <h2>How do I avoid stretching my photo?</h2>
+                            <p>Keep the <strong>Aspect Ratio Lock</strong> enabled when entering Width or Height, or select <strong>Contain</strong> / <strong>Cover</strong> fit modes when using fixed presets.</p>
+                            <h2>Are my photos safe?</h2>
+                            <p>Yes. Everything runs in-memory on your device. Closing the tab clears all temporary data immediately.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="ad-sidebar right-sidebar" aria-label="Advertisement"></aside>
+    </div>
+
+    <!-- Before / After Comparison Modal -->
+    <div class="compare-modal-backdrop" id="compare-modal" hidden>
+        <div class="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+            <div class="compare-modal-header">
+                <span class="compare-modal-title" id="compare-modal-title">Preview</span>
+                <button type="button" class="btn-ghost-sm" id="close-compare-btn">Close</button>
+            </div>
+            <div class="compare-modal-body compare-split-body">
+                <div class="compare-stats-row">
+                    <span class="compare-stat-pill" id="compare-orig-label">Original</span>
+                    <span class="compare-stat-pill compare-stat-new" id="compare-new-label">Resized</span>
+                </div>
+                <div class="split-viewer" id="split-viewer">
+                    <img id="compare-new-img" class="split-img split-img-after" src="" alt="Resized image preview">
+                    <div class="split-before-wrap" id="split-before-wrap">
+                        <img id="compare-orig-img" class="split-img split-img-before" src="" alt="Original image preview">
+                    </div>
+                    <div class="split-divider" id="split-divider">
+                        <div class="split-handle" aria-hidden="true">↔</div>
+                    </div>
+                    <input type="range" id="split-range" class="split-range" min="0" max="100" value="50" aria-label="Before and after comparison slider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="copyright">&copy; 2026 imagecompress.in All Rights Reserved.</p>
+            <nav class="footer-nav">
+                <a href="https://www.imagecompress.in/about-us/" target="_blank" rel="noopener noreferrer">About Us</a>
+                <a href="https://www.imagecompress.in/contact-us/" target="_blank" rel="noopener noreferrer">Contact Us</a>
+                <a href="https://www.imagecompress.in/disclaimer/" target="_blank" rel="noopener noreferrer">Disclaimer</a>
+                <a href="https://www.imagecompress.in/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="https://www.imagecompress.in/terms-and-conditions/" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js?v=5"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionContent = header.nextElementSibling;
+                header.classList.toggle('active');
+                if (header.classList.contains('active')) {
+                    accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+                } else {
+                    accordionContent.style.maxHeight = 0;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

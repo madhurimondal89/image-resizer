@@ -1,0 +1,15 @@
+# Image Resizer Pro
+
+> Fast, free, 100% client-side batch image resizer in your browser with zero server uploads.
+
+## Core Capabilities
+- Batch resize up to 20 images simultaneously (JPG, PNG, WebP, GIF, BMP, SVG, AVIF).
+- Resize by exact dimensions (pixels, cm, inches), percentage scale (10%-200%), or social media & document presets.
+- Lock/unlock aspect ratio, prevent upscaling ("Do not enlarge"), and choose fit modes (Contain, Cover, Stretch, Pad).
+- Convert output format (Keep Original, JPEG, PNG, WebP) with adjustable quality (10%-100%).
+- Quick rotate/flip transforms and interactive before/after comparison modal.
+- Download individual resized images or all at once (ZIP / folder picker).
+
+## Pages
+- `/` — Main interactive Image Resizer Pro application
+- `/guide` — Complete guide to image dimensions, aspect ratios, DPI, and web optimization
