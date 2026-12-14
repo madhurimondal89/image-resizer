@@ -1,11 +1,11 @@
-const CACHE_NAME = 'image-resizer-pro-v2';
+const CACHE_NAME = 'image-resizer-pro-v3';
 const CORE_ASSETS = [
     '/',
     '/guide',
-    '/style.css?v=5',
+    '/style.css?v=6',
     '/tokens.css',
     '/base.css',
-    '/script.js?v=5',
+    '/script.js?v=6',
     '/icon.svg',
     '/logo.svg',
     '/upload.svg',
